@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تطبيق المدونة الشخصية</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">📔 مدونتي</div>
+            <ul class="nav-links">
+                <li><a href="#" data-tab="blog" class="nav-tab active">📝 المدونة</a></li>
+                <li><a href="#" data-tab="tasks" class="nav-tab">✓ المهام</a></li>
+                <li><a href="#" data-tab="notes" class="nav-tab">📌 الملاحظات</a></li>
+                <button class="theme-toggle" id="themeToggle">🌙</button>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container main-content">
+        <!-- Blog Tab -->
+        <div id="blog" class="tab-content active">
+            <div class="section-header">
+                <h2>مدونتي</h2>
+                <button class="btn-primary" id="newPostBtn">+ مقالة جديدة</button>
+            </div>
+            <div class="blog-grid" id="blogGrid"></div>
+        </div>
+
+        <!-- Tasks Tab -->
+        <div id="tasks" class="tab-content">
+            <div class="section-header">
+                <h2>المهام</h2>
+                <button class="btn-primary" id="newTaskBtn">+ مهمة جديدة</button>
+            </div>
+            <div class="task-input-area">
+                <div class="form-group">
+                    <input type="text" id="taskInput" placeholder="اكتب المهمة..." />
+                    <button class="btn-secondary" id="addTaskBtn">إضافة</button>
+                </div>
+            </div>
+            <div class="tasks-list" id="tasksList"></div>
+            <div class="task-stats">
+                <span>المهام المتبقية: <strong id="tasksCount">0</strong></span>
+                <span>المكتملة: <strong id="completedCount">0</strong></span>
+            </div>
+        </div>
+
+        <!-- Notes Tab -->
+        <div id="notes" class="tab-content">
+            <div class="section-header">
+                <h2>الملاحظات</h2>
+                <button class="btn-primary" id="newNoteBtn">+ ملاحظة جديدة</button>
+            </div>
+            <div class="notes-grid" id="notesGrid"></div>
+        </div>
+    </div>
+
+    <!-- Post Modal -->
+    <div id="postModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h3>محرر المقالات</h3>
+            <form id="postForm">
+                <div class="form-group">
+                    <input type="text" id="postTitle" placeholder="عنوان المقالة" required>
+                </div>
+                <div class="form-group">
+                    <textarea id="postContent" placeholder="محتوى المقالة" rows="8" required></textarea>
+                </div>
+                <div class="form-group">
+                    <input type="text" id="postTags" placeholder="الوسوم (منفصلة بفواصل)">
+                </div>
+                <button type="submit" class="btn-primary">حفظ المقالة</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Note Modal -->
+    <div id="noteModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h3>محرر الملاحظات</h3>
+            <form id="noteForm">
+                <div class="form-group">
+                    <input type="text" id="noteTitle" placeholder="عنوان الملاحظة" required>
+                </div>
+                <div class="form-group">
+                    <textarea id="noteContent" placeholder="محتوى الملاحظة" rows="6" required></textarea>
+                </div>
+                <div class="form-group">
+                    <select id="noteColor">
+                        <option value="yellow">أصفر</option>
+                        <option value="pink">وردي</option>
+                        <option value="green">أخضر</option>
+                        <option value="blue">أزرق</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn-primary">حفظ الملاحظة</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
